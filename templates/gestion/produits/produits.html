@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Produits
+{% endblock %}
+
+{% block titre_page %}
+    Produits
+{% endblock %}
+
+{% block content %}
+
+    <main  class="contenu">
+      <div  class="barre-outils">
+        <div class="filtres">
+          <span class="puce-filtre">Toutes les catégories</span>
+          <span class="puce-filtre">Tous les statuts</span>
+          <span class="puce-filtre">Trier : nom (A→Z)</span>
+        </div>
+        <div class="flex ecart-12">
+          <button class="bouton bouton-contour bouton-petit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Importer / Exporter
+          </button>
+          <a href="{% url 'gestion:product_add' %}" id="Nouveau-produit" class="bg-green-700 text-white font-bold flex justify-center items-center p-2.5 rounded-[5px]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Ajouter un produit
+          </a>
+        </div>
+      </div>
+
+      <div class="grille-stats prod" style=" margin-bottom:20px; ">
+
+        <div class="carte-stat">
+          <div class="libelle-stat">Produits référencés</div>
+          <div id="nbProduit" class="valeur-stat">{{products.count}}</div>
+        </div>
+
+        <div class="carte-stat">
+          <div>
+            <div class="libelle-stat">Catégories</div>
+            <div id="nbCategorie" class="valeur-stat">{{categories.count}}</div>
+          </div>
+          <div>
+             <a href="{% url 'gestion:category' %}">Voir les categories</a>
+          </div>
+        </div>
+
+        <div class="carte-stat">
+          <div class="libelle-stat">Valeur du stock</div>
+          <div id="valTotal" class="valeur-stat" style="font-size:20px;">{{stock_value}} FBu </div>
+        </div>
+
+        <div class="carte-stat">
+          <div class="libelle-stat">En rupture</div>
+          <div class="valeur-stat" style="color:rgb(99, 11, 11);">7</div>
+        </div>
+
+      </div>
+
+      <table>
+        <thead>
+          <tr>
+            <th>N°</th>
+            <th>Produit</th>
+            <th>Prix Unitaire</th>
+            <th>Catégorie</th>
+            <th>Stock</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for product in products %}
+             
+          <tr class="text-center text-amber-500">
+            <td class="text-center">{{forloop.counter}}</td>
+            <td class="text-start">{{product.designation}}</td>
+            <td>{{product.unit_price}}</td>
+            <td class="text-start">{{product.category}}</td>
+            <td>{{product.stock_quantity}}</td>
+          </tr>
+          {% endfor %}
+      
+        </tbody>
+      </table>
+
+      
+    </main>
+
+{% endblock %}

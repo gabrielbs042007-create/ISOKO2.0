@@ -1,0 +1,64 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Dashboard
+{% endblock %}
+
+{% block titre_page %}
+    Tableau de bord
+{% endblock %}
+
+{% block content %}
+    <main class="mt-4">
+
+      <div class="grid grid-cols-[1fr_1fr] gap-5">
+      
+        <!-- Graphique Évolution des ventes -->
+        <div id="venteSemaine" class="border border-gray-300 mb-2 rounded-md p-2.5 h-100" >
+        </div>
+
+        <!-- Graphique Répartition par catégorie -->
+        <div id="venteCategorie" class="border border-gray-300 mb-2 rounded-md p-2.5 h-100"></div>
+      </div>
+
+      <div class="grille-2 marge-24">
+        <!-- Meilleures ventes -->
+        <div class="carte">
+          <div class="carte-entete">
+            <div>
+              <h3>Meilleures ventes du mois</h3>
+              <p>Produits les plus vendus en quantité</p>
+            </div>
+            <a href="#" class="bouton bouton-fantome bouton-petit">Voir tout</a>
+          </div>
+          <div class="tableau-conteneur">
+            <table>
+              <thead><tr><th>Produit</th><th class="nombre">Unités</th><th class="nombre">Revenu</th></tr></thead>
+              <tbody>
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="carte">
+          <div class="carte-entete">
+            <div>
+              <h3>Alertes de stock</h3>
+              <p>Seuils critiques atteints</p>
+            </div>
+            <a href="/pages/stock.html" id="Vstock" class="flex justify-center items-center text-green-800 p-2 rounded-2xl hover:bg-gray-400 hover:text-white">Gérer le stock</a>
+          </div>
+          <div class="tableau-conteneur">
+            <table>
+              <thead><tr><th>Produit</th><th class="nombre">Restant</th><th>Statut</th></tr></thead>
+              <tbody>
+                
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+{% endblock %}

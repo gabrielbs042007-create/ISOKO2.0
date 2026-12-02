@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Stock
+{% endblock %}
+
+{% block titre_page %}
+    Stock
+{% endblock %}
+
+{% block content %}
+
+    <main  class="contenu">
+      <div id="main" class="grille-3" style="grid-template-columns:1fr; align-items:start;">
+        <!-- Colonne gauche : état du stock -->
+        <div>
+          <div class="barre-outils">
+            <div class="filtres">
+              <span class="puce-filtre">Toutes catégories</span>
+              <span class="puce-filtre">Statut : tous</span>
+            </div>
+            <button id="cacher" class="p-1.5 rounded-[5px] font-bold text-amber-50 cursor-pointer text-[12.5px] bg-red-700 hover:bg-red-400 hidden">
+              Cacher le formulaire
+            </button>
+            <button id="nouvelle" class="bouton bouton-primaire bouton-petit">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+              Nouvelle entrée de stock
+            </button>
+          </div>
+
+          <div class="carte">
+            <div class="tableau-conteneur">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Produit</th>
+                    <th class="nombre">Quantité</th>
+                    <th class="nombre">Seuil alerte</th>
+                    <th>Statut</th>
+                  </tr>
+                </thead>
+                <tbody id="tbody">
+
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+    
+        </div>
+
+        <!--  formulaire de réapprovisionnement -->
+        <div  id="formulaire" class="hidden">
+          <h3 style="font-family:serif; font-size:14px; color:gray; font-weight:700;">Réapprovisionnement</h3>
+          <p class="discret" style="font-size:12px; margin:2px 0 18px;">Ajouter une entrée de stock</p>
+         
+          <form >
+            <div class="flex flex-col champ">
+              <label for="produit">Produit</label>
+              <select id="produit" class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2" >
+                <option>Sel fin 1kg</option>
+                <option>Farine de blé 1kg</option>
+                <option>Tomate concentrée</option>
+                <option>Papier hygiénique x4</option>
+              </select>
+            </div>
+            
+            <div class="flex flex-col  champ">
+              <label for="fournisseur">Fournisseur</label>
+              <select id="fournisseur" class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2">
+                <option>Ets Kabura & Fils</option>
+                <option>Coopérative Buja Fresh</option>
+                <option>Distributions Nyakabiga</option>
+                <option>Ets Belle Saveur</option>
+              </select>
+            </div>
+
+            <div class="ligne-formulaire">
+              <div class="flex flex-col  champ">
+                <label for="quantite">Quantité reçue</label>
+                <input id="quantite" type="number" class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2" placeholder="0" min="1">
+              </div>
+              <div class="flex flex-col  champ">
+                <label for="seuil">Seuil d'alerte</label>
+                <input id="seuil" type="number" class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2" placeholder="10" min="0">
+              </div>
+            </div>
+            
+            <div class="flex flex-col  champ">
+              <label for="date">Date de réception</label>
+              <input id="date" type="date" class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2">
+            </div>
+    
+            <button type="submit" class="bouton bouton-primaire bouton-bloc">Enregistrer l'entrée</button>
+          
+          </form>
+
+          <div class="separateur-pointille"></div>
+        </div>
+      </div>
+    </main>
+
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Ajouter produit
+{% endblock%}
+
+{% block titre_page %}
+    Ajout-Produit
+{% endblock %}
+
+{% block content %}
+
+    <div  class=" p-5">
+        <div class="flex ecart-12">
+          <a href="{% url 'gestion:product' %}" id="Nouveau-produit" class="bouton bouton-primaire bouton-petit">
+            ←  retourner
+          </a>
+        </div>
+    </div>
+
+    <div id="formAjoutProd" class="carte carte-pad">
+
+      <h1 class="uppercase text-2xl text-center font-bold font-sans">Ajouter un produit ici</h1>
+      
+      <form method="post" class="flex flex-col gap-4 p-5">
+            {% csrf_token %}
+
+        <div class="flex flex-col">
+          <label for="designation">PRODUIT :</label>
+          <input type="text" id="designation" name="designation" placeholder="le nom du produit" required
+          class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2">
+        </div>
+
+        <div class="flex flex-col">
+          <label for="unit_price">PRIX UNITAIRE :</label>
+          <input type="number" id="unit_price" name="unit_price" placeholder="le prix unitaire du produit" required
+          class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2">
+        </div>
+
+        <div class="flex flex-col">
+          <label for="stock_quantity">QUANTITÉ :</label>
+          <input type="number" id="stock_quantity" name="stock_quantity" placeholder="la quantité du produit" required
+          class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2">
+        </div>
+
+        <div class="flex flex-col champ">
+          <label for="category">CATEGORIE :</label>
+          <select name="category" id="category" required
+            class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2 ">
+
+            {% for category in categories %}
+              <option value="{{category.pk}}
+               {% if category.pk == form.category.value %}
+                                selected
+                            {% endif %}
+              
+              ">{{category.name}}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div class="flex flex-col">
+          <label for="alert">SEUIL D'ALERT :</label>
+          <input type="number" id="alert" name="alert" placeholder="la quantité du produit"
+          class="border-2 border-gray-500/50 rounded-2xl p-2 mb-2">
+        </div>
+  
+        <button type="submit" class="bouton bouton-primaire">Ajouter</button>
+      </form>
+    </div>
+
+{% endblock %}

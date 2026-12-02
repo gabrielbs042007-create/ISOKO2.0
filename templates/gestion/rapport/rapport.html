@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Rapport
+{% endblock %}
+
+{% block titre_page %}
+    Rapport
+{% endblock %}
+
+{% block content %}
+
+    <main class="contenu">
+      <div class="barre-outils">
+        <div class="filtres">
+          <span class="puce-filtre">Période : ce mois-ci</span>
+          <span class="puce-filtre">Tous les caissiers</span>
+        </div>
+        <div class="flex ecart-12">
+          <button class="bouton bouton-contour bouton-petit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/></svg>
+            Exporter en PDF
+          </button>
+          <button class="bouton bouton-contour bouton-petit">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+            Exporter en Excel
+          </button>
+        </div>
+      </div>
+
+      <div class="grille-stats">
+        <div class="carte-stat accent-foret"><div class="libelle-stat">Chiffre d'affaires</div><div class="valeur-stat">6 918 200</div><span class="variation-stat hausse">▲ 12,1%</span></div>
+        <div class="carte-stat"><div class="libelle-stat">Bénéfice net estimé</div><div class="valeur-stat">2 104 500</div><span class="variation-stat hausse">▲ 9,3%</span></div>
+        <div class="carte-stat"><div class="libelle-stat">Panier moyen</div><div class="valeur-stat">37 600</div><span class="variation-stat hausse">▲ 3,8%</span></div>
+        <div class="carte-stat"><div class="libelle-stat">Ventes totales</div><div class="valeur-stat">1 842</div><span class="variation-stat baisse">▼ 1,2%</span></div>
+      </div>
+
+      <div style="margin-bottom: 20px;" class="w-full h-70 border border-gray-300 mb-2 rounded-md">
+        <canvas id="revenu">
+
+        </canvas>
+        
+      </div>
+
+      <div class="grille-2 marge-24">
+        <div class="border border-gray-300 mb-2 rounded-md p-2.5 h-100">
+          <div class="carte-entete"><div><h3>Meilleures ventes</h3><p>Par chiffre d'affaires généré</p></div></div>
+          <div class="tableau-conteneur">
+            <table>
+              <thead><tr><th>Produit</th><th class="nombre">Unités</th><th class="nombre">CA</th></tr></thead>
+              <tbody>
+                <tr><td>Riz parfumé 5kg</td><td class="nombre">204</td><td class="nombre">867 000</td></tr>
+                <tr><td>Huile végétale 1L</td><td class="nombre">318</td><td class="nombre">477 000</td></tr>
+                <tr><td>Œufs (plateau de 30)</td><td class="nombre">41</td><td class="nombre">389 500</td></tr>
+                <tr><td>Jus d'ananas 1L</td><td class="nombre">151</td><td class="nombre">211 400</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="border border-gray-300 mb-2 rounded-md p-2.5 h-100">
+          <div class="carte-entete"><div><h3>Performance par caissier</h3><p>Ventes traitées ce mois-ci</p></div></div>
+          <div class="tableau-conteneur">
+            <table>
+              <thead><tr><th>Caissier(ère)</th><th class="nombre">Ventes</th><th class="nombre">CA généré</th></tr></thead>
+              <tbody>
+                <tr><td><div class="cellule-produit"><div class="avatar-utilisateur" >JD</div>John Doe</div></td><td class="nombre">612</td><td class="nombre">2 340 100</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </main>
+
+{% endblock %}
