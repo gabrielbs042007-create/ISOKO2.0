@@ -12,73 +12,30 @@
 {% block content %}
 
     <main class="contenu">
-      <div class="disposition-caisse">
+      <div class="grid grid-cols-[1fr_400px] gap-5 items-start">
 
-        <!-- Recherche produits -->
-        <div>
-          <div class="zone-recherche" style="width:100%; margin-bottom:16px; padding:11px 14px;">
+        <div class="flex flex-col gap-5">
+          <div class="flex justify-center items-center px-2.5 gap-2.5 outline-2 outline-gray-300 rounded-2xl">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-            <input type="text" id="recherche-caisse" placeholder="Rechercher un produit ou scanner un code-barres…">
+            <input type="text" class="w-full p-4 focus:outline-none" placeholder="Rechercher un produit ici…">
           </div>
 
-          <div class="filtres marge-8" style="margin-bottom:16px;">
-            <span class="puce-filtre" style="background:#4f46e5; color:#fff; border-color:var(--forest-deep);">Tous</span>
-            <span class="puce-filtre">Épicerie</span>
-            <span class="puce-filtre">Boissons</span>
-            <span class="puce-filtre">Hygiène</span>
-            <span class="puce-filtre">Frais</span>
-          </div>
-
-          <div class="grille-produits" id="grille-produits">
-            <button class="article-caisse" data-nom="Huile végétale 1L" data-prix="1500" data-emoji="🧴">
-              <span class="article-emoji">🧴</span>
-              <span class="article-nom">Huile végétale 1L</span>
-              <span class="article-prix mono">1 500 FBu</span>
+          <div class="grid grid-cols-[1fr_1fr_1fr] gap-3" >
+             
+             {% for product in products %}
+            <button 
+            class="bg-white rounded-[10px] border border-gray-200 py-4 px-3 
+            gap-1.5 text-center cursor-pointer translate-y-2.5
+            hover:outline-2 hover:outline-blue-900 hover:shadow-md">
+              <span class="text-2xl text-blue-900 font-semibold">{{product.designation}}</span>
+              <span class="text-[20px]">{{product.unit_price}} FBu</span>
+              <span class="text-[20px]">{{product.category}}</span>
+              <span class="text-[20px]">{{product.stock_quantity}}</span>
             </button>
-            <button class="article-caisse" data-nom="Riz parfumé 5kg" data-prix="4250" data-emoji="🍚">
-              <span class="article-emoji">🍚</span>
-              <span class="article-nom">Riz parfumé 5kg</span>
-              <span class="article-prix mono">4 250 FBu</span>
-            </button>
-            <button class="article-caisse" data-nom="Savon de ménage x3" data-prix="900" data-emoji="🧼">
-              <span class="article-emoji">🧼</span>
-              <span class="article-nom">Savon de ménage x3</span>
-              <span class="article-prix mono">900 FBu</span>
-            </button>
-            <button class="article-caisse" data-nom="Jus d'ananas 1L" data-prix="1400" data-emoji="🥤">
-              <span class="article-emoji">🥤</span>
-              <span class="article-nom">Jus d'ananas 1L</span>
-              <span class="article-prix mono">1 400 FBu</span>
-            </button>
-            <button class="article-caisse" data-nom="Tomate concentrée" data-prix="650" data-emoji="🥫">
-              <span class="article-emoji">🥫</span>
-              <span class="article-nom">Tomate concentrée</span>
-              <span class="article-prix mono">650 FBu</span>
-            </button>
-            <button class="article-caisse" data-nom="Papier hygiénique x4" data-prix="2100" data-emoji="🧻">
-              <span class="article-emoji">🧻</span>
-              <span class="article-nom">Papier hygiénique x4</span>
-              <span class="article-prix mono">2 100 FBu</span>
-            </button>
-            <button class="article-caisse" data-nom="Pain de mie" data-prix="1800" data-emoji="🍞">
-              <span class="article-emoji">🍞</span>
-              <span class="article-nom">Pain de mie</span>
-              <span class="article-prix mono">1 800 FBu</span>
-            </button>
-            <button class="article-caisse" data-nom="Œufs (plateau de 30)" data-prix="9500" data-emoji="🥚">
-              <span class="article-emoji">🥚</span>
-              <span class="article-nom">Œufs (plateau de 30)</span>
-              <span class="article-prix mono">9 500 FBu</span>
-            </button>
-            <button class="article-caisse" data-nom="Thé en sachets x25" data-prix="2300" data-emoji="🍵">
-              <span class="article-emoji">🍵</span>
-              <span class="article-nom">Thé en sachets x25</span>
-              <span class="article-prix mono">2 300 FBu</span>
-            </button>
+            {% endfor %}
           </div>
         </div>
 
-        <!-- Ticket de caisse -->
         <aside class="ticket ticket-caisse">
           <div class="carte-entete">
             <div>
@@ -87,7 +44,7 @@
             <button class="bouton bouton-fantome bouton-petit" style="box-shadow: 0 0 5px gray;" id="vider-panier">Vider</button>
           </div>
 
-          <div class="panier" id="panier">
+          <div class="m-h-[260px] overflow-y-auto py-1.5 px-5" id="panier">
             <p class="discret" id="panier-vide" style="font-size:12.5px; text-align:center; padding:30px 10px;">
               Le panier est vide.<br>Sélectionnez un produit à gauche.
             </p>

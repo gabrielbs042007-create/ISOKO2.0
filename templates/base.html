@@ -1,6 +1,6 @@
 {% load static %}
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,19 +11,12 @@
     </title>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/output.css' %}">
-    <style>
-        *{
-            margin: 0;
-            box-sizing: border-box;
-          
-        }
-    </style>
 </head>
 <body>
     <article class="grid grid-cols-[250px_1fr] min-h-screen">
-        <aside style="scrollbar-width: none;" class="bg-blue-900 text-gray-200 p-5 flex flex-col justify-evenly gap-4 fixed top-0 left-0 z-50 w-62.5 h-screen overflow-y-auto">
+        <aside id="aside" style="scrollbar-width: none;" class="bg-blue-900 text-gray-200 p-5 flex flex-col justify-evenly gap-4 fixed top-0 left-0 z-50 w-62.5 h-screen overflow-y-auto">
             <div class="flex items-center gap-2.5 p-[0px 0px 30px 5px]">
-                <div class="w-15 h-14 rounded-[50%] flex items-center justify-center">
+                {% comment %} <div class="w-15 h-14 rounded-[50%] flex items-center justify-center">
                     <img class="w-15 h-14 rounded-[50%]" 
                     src="{% static 'images/RentHousse-logo.jpg' %}" 
                     alt="logo_gestimarche">
@@ -31,7 +24,12 @@
                 <div>
                     <h1 class="font-serif text-[17px] font-bold text-white">GestiMarché</h1>
                     <p class="text-[10px] text-green-300 uppercase ">Gestion supermarché</p>
-                </div>
+                </div> {% endcomment %}
+                    
+                    <img class="" 
+                    src="{% static 'images/isoko-panier-logo.png' %}" 
+                    alt="logo_gestimarche">
+                
             </div>
                 
             <div class="">
@@ -106,11 +104,11 @@
         </aside>
 
 
-        <section class="grid grid-rows-[64px_1fr] col-start-2 min-w-0 h-screen overflow-y-auto min-h-screen">
+        <section id="main" class="grid grid-rows-[64px_1fr] col-start-2 min-w-0 h-screen overflow-y-auto min-h-screen">
             
-            <header class="bg-white h-18 min-w-full border border-b border-gray-200 flex  items-center gap-35 font-serif  shrink-0 z-100 shadow-md p-4 fixed">
+            <header class="b grid grid-cols-[1fr_1fr_1fr] bg-white h-18 min-w-full border border-b border-gray-200  font-serif  shrink-0 z-100 shadow-md p-4 fixed">
                 <div class="descript flex items-center gap-5">
-                    <button id="ouvert" class="text-gray-400 hover:text-green-500" aria-label="Ouvrir le menu">
+                    <button id="burger" class="text-gray-400 hover:text-green-500" aria-label="Ouvrir le menu">
                         <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
                     </button>
                     <div class="flex flex-col">
@@ -122,12 +120,9 @@
                         <p>{{data.now}}</p>
                     </div>
                 </div>
-                
-                <div class="flex items-center gap-1 bg-[#f7f5f0] w-[320px] px-2 py-2 rounded-[10px] text-gray-400 border border-gray-300">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-                    <input class="w-full bg-transparent outline-none" type="text" placeholder="Rechercher un produit, un client…">
+                <div id="horloge" class="flex flex-col">
+            
                 </div>
-
                 <div  class="flex items-center gap-5">
                     <div class="flex gap-3 items-center ml-30">
                         <button id="themeBtn" class="w-9 h-9 rounded-lg border border-gray-300 flex items-center justify-center">
@@ -159,9 +154,16 @@
 
     </article>
 
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <script src="{% static 'js/script.js' %}"></script>
+    <!-- <script src="{% static 'js/dashboard.js' %}"></script> -->
+    <script src="{% static 'js/fournisseurs.js' %}"></script>
+
     {% block scripts %}
+      
     {% endblock %}
 
-    {% comment %} <script src="{% static 'js/dashboard.js' %}"></script> {% endcomment %}
+    
 </body>
 </html>

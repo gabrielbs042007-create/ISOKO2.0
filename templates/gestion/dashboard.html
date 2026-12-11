@@ -11,54 +11,217 @@
 {% block content %}
     <main class="mt-4">
 
+      <div style="margin-bottom: 20px; margin-top:20px;" class="w-full p-2.5 shadow-md rounded-[10px] h-70">
+        <canvas id="chiffre-aff" class="text-4xl font-bold"></canvas>
+      </div>
+
       <div class="grid grid-cols-[1fr_1fr] gap-5">
       
-        <!-- Graphique Évolution des ventes -->
-        <div id="venteSemaine" class="border border-gray-300 mb-2 rounded-md p-2.5 h-100" >
+        <div class="shadow-md mb-2 rounded-md p-2.5 h-100" >
+          <canvas id="produitCategorie"></canvas>
         </div>
 
-        <!-- Graphique Répartition par catégorie -->
-        <div id="venteCategorie" class="border border-gray-300 mb-2 rounded-md p-2.5 h-100"></div>
+        <div id="venteCategorie" class="shadow-md mb-2 rounded-md p-2.5 h-100">
+           <canvas id="topProduits"></canvas>
+        </div>
       </div>
 
-      <div class="grille-2 marge-24">
-        <!-- Meilleures ventes -->
-        <div class="carte">
-          <div class="carte-entete">
-            <div>
-              <h3>Meilleures ventes du mois</h3>
-              <p>Produits les plus vendus en quantité</p>
-            </div>
-            <a href="#" class="bouton bouton-fantome bouton-petit">Voir tout</a>
-          </div>
-          <div class="tableau-conteneur">
-            <table>
-              <thead><tr><th>Produit</th><th class="nombre">Unités</th><th class="nombre">Revenu</th></tr></thead>
-              <tbody>
-                
-              </tbody>
-            </table>
+      <div class="grid grid-cols-[1fr_1fr_1fr_1fr] p-4 m-5 gap-5">
+
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Produits enregistrés</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">---</h2>
           </div>
         </div>
 
-        <div class="carte">
-          <div class="carte-entete">
-            <div>
-              <h3>Alertes de stock</h3>
-              <p>Seuils critiques atteints</p>
+        <div class="">
+          <div>
+            <h1 class="uppercase font-arial font-bold">Catégories</h1>
+            <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+              <h2 class="text-5xl text-black">---</h2>
             </div>
-            <a href="/pages/stock.html" id="Vstock" class="flex justify-center items-center text-green-800 p-2 rounded-2xl hover:bg-gray-400 hover:text-white">Gérer le stock</a>
-          </div>
-          <div class="tableau-conteneur">
-            <table>
-              <thead><tr><th>Produit</th><th class="nombre">Restant</th><th>Statut</th></tr></thead>
-              <tbody>
-                
-              </tbody>
-            </table>
           </div>
         </div>
+
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Valeur du stock</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">---</h2>
+          </div>
+        </div>
+
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">En rupture</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">
+              ---
+            </h2>
+          </div>
+        </div>
+
       </div>
     </main>
+
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+    const ctx = document.getElementById('chiffre-aff')
+
+    new Chart(ctx, {
+        type: 'line',
+
+        data: {
+            labels: ["LUNDI","MARDI","MERCREDI","JEUDI","VENDREDI"],
+
+            datasets: [{
+                label: "Ventes de la semaine",
+                data: [1000,2300, 4000,2000, 1300],
+                backgroundColor: '#3B82F6',
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    })
+
+
+{% comment %} ------- GRAPHIQUE DES PRODUITS PAR CATEGORIE {% endcomment %}
+    const categories = [
+        'Informatique',
+        'Électronique',
+        'Vêtements',
+        'Alimentaire',
+        'Mobilier'
+    ]
+
+    const nombres = [25, 15, 30, 20, 10]
+    const canvas = document.getElementById("produitCategorie")
+
+    new Chart(canvas, {
+
+        type: 'doughnut',
+
+        data: {
+
+            labels: categories,
+
+            datasets: [{
+                label: 'Nombre de produits',
+                data: nombres,
+
+                backgroundColor: [
+                    '#3B82F6',
+                    '#10B981',
+                    '#F59E0B',
+                    '#A855F7',
+                    '#EF4444'
+                ],
+
+                borderWidth: 2,
+                hoverOffset: 10
+            }]
+        },
+
+        options: {
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    position: 'bottom'
+                }
+            }
+        }
+    })
+
+    {% comment %} ------------------- LES PRODUITS LES PLUS VENDUS {% endcomment %}
+
+    const produits = [
+    'Ordinateur HP',
+    'Souris sans fil',
+    'Clavier mécanique',
+    'Écran Samsung',
+    'Casque audio'
+    ]
+
+    const quantites = [85, 72, 60, 48, 35];
+
+    const topProduits = document.getElementById('topProduits')
+
+    new Chart(topProduits, {
+
+        type: 'bar',
+
+        data: {
+
+            labels: produits,
+
+            datasets: [{
+                label: 'Quantité vendue',
+
+                data: quantites,
+
+                backgroundColor: '#3B82F6',
+
+                borderRadius: 20,
+
+                borderSkipped: false,
+
+                barThickness: 18
+            }]
+        },
+
+        options: {
+
+            indexAxis: 'y',
+
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            plugins: {
+                legend: {
+                    display: false
+                }
+            },
+
+            scales: {
+
+                x: {
+                    beginAtZero: true,
+
+                    grid: {
+                        display: false
+                    }
+                },
+
+                y: {
+                    grid: {
+                        display: false
+                    }
+                }
+            }
+        }
+
+    })
+
+</script>
 
 {% endblock %}

@@ -1,7 +1,7 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from phonenumber_field.modelfields import PhoneNumberField
-from apps.account.models import User
+from django.conf import settings
 
 # Create your models here.
 
@@ -14,7 +14,7 @@ class Client(models.Model) :
     last_name = models.CharField(max_length=50, verbose_name=_("prenom client"))
     phone = PhoneNumberField(region="BI", blank=True, verbose_name=_("telephone client"))
     email = models.EmailField(unique=True,verbose_name=_("email client"))
-    fidelity = models.CharField(max_length=100,blank=True, verbose_name=_("fidelite"))
+    fidelity = models.IntegerField(blank=True, verbose_name=_("fidelite"), default=0)
 
     class Meta :
 
@@ -86,7 +86,7 @@ class Sale(models.Model):
     total_amount = models.DecimalField(max_digits=10, decimal_places=2, verbose_name=_("montant"))
     currency = models.CharField(max_length=5, choices=CurrencyChoise.choices, default=CurrencyChoise.BIF, verbose_name=_("devise"))
     case = models.ForeignKey(to=Case, on_delete=models.SET_NULL, null=True, blank=True, related_name="sales", verbose_name=_("caisse"))
-    employed = models.ForeignKey(to= User, on_delete=models.SET_NULL, null=True, blank=True, related_name="sales", verbose_name=_("employe"))
+    employed = models.ForeignKey(to= settings.AUTH_USER_MODEL, on_delete=models.PROTECT, null=True, blank=True, related_name="sales", verbose_name=_("employe"))
     client = models.ForeignKey(to=Client, on_delete=models.SET_NULL, null=True, blank=True, related_name="sales", verbose_name=_("acheteur"))
 
 
@@ -98,7 +98,7 @@ class Sale(models.Model):
         db_table = _("sale")
         
     def __str__(self):
-        return f"{self.quantity} {self.product} ({self.total_amount})"
+        return f"{self.total_amount}"
 
 
 class SaleProduct(models.Model):
@@ -176,3 +176,4 @@ class OrderProduct(models.Model):
         
     def __str__(self):
         return f"{self.quantity} {self.product} ({self.unit_price})"
+

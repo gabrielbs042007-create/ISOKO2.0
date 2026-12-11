@@ -1,7 +1,17 @@
 from django.shortcuts import render, redirect
 from django.contrib.auth import authenticate, login, logout
-
+from .forms import InscriptionForm
+from django.contrib.auth import get_user_model
+from django.contrib import messages
 # Create your views here.
+
+def loading_page(request) : 
+
+    return render(
+        request=request,
+        template_name="loading.html",
+        context={}
+    )
 
 def connexion(request) :
 
@@ -36,8 +46,49 @@ def connexion(request) :
         context={}
     )
 
+
+
 def deconnexion(request) :
 
     logout(request)
 
     return redirect("account:connexion")
+
+
+
+def users(request) :
+
+    user = get_user_model().objects.all()
+
+    return render(
+        request=request,
+        template_name="users/users.html",
+        context={
+            "users" : user
+        }
+    )
+
+
+def inscription(request) :
+
+    if request.method == "POST" :
+
+        form = InscriptionForm(request.POST, request.FILES or None)
+
+        if form.is_valid() :
+
+            form.save()
+            messages.success(request, "Employe créé avec succès.")
+            return redirect('gestion:dashboard')
+
+    else :
+
+        form = InscriptionForm()
+
+    return render(
+        request=request,
+        template_name="users/ajout_utiliseur.html",
+        context={
+            "form" : form
+        }
+    )

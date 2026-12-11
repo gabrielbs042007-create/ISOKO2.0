@@ -28,11 +28,31 @@
         </div>
       </div>
 
-      <div class="grille-stats">
-        <div class="carte-stat accent-foret"><div class="libelle-stat">Chiffre d'affaires</div><div class="valeur-stat">6 918 200</div><span class="variation-stat hausse">▲ 12,1%</span></div>
-        <div class="carte-stat"><div class="libelle-stat">Bénéfice net estimé</div><div class="valeur-stat">2 104 500</div><span class="variation-stat hausse">▲ 9,3%</span></div>
-        <div class="carte-stat"><div class="libelle-stat">Panier moyen</div><div class="valeur-stat">37 600</div><span class="variation-stat hausse">▲ 3,8%</span></div>
-        <div class="carte-stat"><div class="libelle-stat">Ventes totales</div><div class="valeur-stat">1 842</div><span class="variation-stat baisse">▼ 1,2%</span></div>
+      <div class="grid grid-cols-[1fr_1fr_1fr_1fr] p-4 m-5 gap-5">
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Valeur du stock</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">--</h2>
+          </div>
+        </div>
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Valeur du stock</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">--</h2>
+          </div>
+        </div>
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Valeur du stock</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">--</h2>
+          </div>
+        </div>
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Valeur du stock</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">--</h2>
+          </div>
+        </div>
       </div>
 
       <div style="margin-bottom: 20px;" class="w-full h-70 border border-gray-300 mb-2 rounded-md">
@@ -72,4 +92,41 @@
       </div>
     </main>
 
+{% endblock %}
+
+
+{% block scripts %}
+
+<script>
+
+    const revenuGraph = document.getElementById('revenu')
+
+    new Chart(revenuGraph, {
+        type: 'line',
+
+        data: {
+            labels: ["LUNDI","MARDI","MERCREDI","JEUDI","VENDREDI"],
+
+            datasets: [{
+                label: "Ventes de la semaine",
+                data: [1000,2300, 4000,2000, 1300],
+                backgroundColor: '#3B82F6',
+                borderRadius: 6
+            }]
+        },
+
+        options: {
+            responsive: true,
+
+            maintainAspectRatio: false,
+
+            scales: {
+                y: {
+                    beginAtZero: true
+                }
+            }
+        }
+    })
+
+</script>
 {% endblock %}

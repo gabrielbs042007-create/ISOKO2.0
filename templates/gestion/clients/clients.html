@@ -10,5 +10,113 @@
 
 {% block content %}
 
+    <main  class="contenu">
+      
+      <div class="flex ecart-12 justify-end p-5">
+        <button class="bg-amber-500 font-bold flex justify-center items-center p-2.5 rounded-[5px]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Importer / Exporter
+        </button>
+        <a href="{% url 'gestion:client_add' %}" id="Nouveau-produit" class="bg-green-700 text-white font-bold flex justify-center items-center p-2.5 rounded-[5px]">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          Enregistr un nouveau client
+        </a>
+      </div>
+      
+
+      <div class="grid grid-cols-[1fr_1fr_1fr_1fr] p-4 m-5 gap-5">
+
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Clients enregistrés</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">{{clients.count}}</h2>
+          </div>
+        </div>
+
+        <div class="">
+          <div>
+            <h1 class="uppercase font-arial font-bold">Top 1</h1>
+            <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+              <h2 class="text-5xl text-black">---</h2>
+            </div>
+          </div>
+        </div>
+
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Top 2</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">---</h2>
+          </div>
+        </div>
+
+        <div class="">
+          <h1 class="uppercase font-arial font-bold">Top 3</h1>
+          <div class=" p-2.5 outline-2 outline-amber-500 rounded-[10px] drop-shadow-2xl bg-amber-200/10">
+            <h2 class="text-5xl text-black">---</h2>
+          </div>
+        </div>
+
+      </div>
+      <div class="w-full border-b-4 border-gray-400/30 m-2.5"></div>
+      <table>
+        <thead>
+          <tr >
+            <th class="font-bold">N°</th>
+            <th>NOM</th>
+            <th>PRENOM</th>
+            <th>EMAIL</th>
+            <th>TELEPHONE</th>
+            <th>POINTS DE FIDELITE</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for client in clients %}
+             
+          <tr class="text-center ">
+            <td class="text-center ">{{forloop.counter}}</td>
+            <td class="text-start">{{client.first_name}}</td>
+            <td>{{client.last_name}}</td>
+            <td class="text-start">{{client.email}}</td>
+            <td>{{clients.phone}}</td>
+            <td>{{client.fidelity}}</td>
+            <td class="flex justify-center items-center gap-2.5">
+              <a href="#" class="hover:translate-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="M4.25 4A2.25 2.25 0 0 0 2 6.25v2.5A2.25 2.25 0 0 0 4.25 11h2.5A2.25 2.25 0 0 0 9 8.75v-2.5A2.25 2.25 0 0 0 6.75 4zm7 1a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5zm0 3a.75.75 0 0 0 0 1.5h7a.75.75 0 0 0 0-1.5zm-7 5A2.25 2.25 0 0 0 2 15.25v2.5A2.25 2.25 0 0 0 4.25 20h2.5A2.25 2.25 0 0 0 9 17.75v-2.5A2.25 2.25 0 0 0 6.75 13zm7 1a.75.75 0 0 0 0 1.5h10a.75.75 0 0 0 0-1.5zm0 3a.75.75 0 0 0 0 1.5h7a.75.75 0 0 0 0-1.5z" />
+                </svg>
+
+              </a>
+              <a href="{% url 'gestion:client_edit' client.pk %}" class="text-gray-500 hover:translate-0.5">
+                <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 24 24">
+                  <path d="M0 0h24v24H0z" fill="none" />
+                  <path fill="currentColor" d="m18.988 2.012l3 3L19.701 7.3l-3-3zM8 16h3l7.287-7.287l-3-3L8 13z" />
+                  <path fill="currentColor" d="M19 19H8.158c-.026 0-.053.01-.079.01c-.033 0-.066-.009-.1-.01H5V5h6.847l2-2H5c-1.103 0-2 .896-2 2v14c0 1.104.897 2 2 2h14a2 2 0 0 0 2-2v-8.668l-2 2z" />
+                </svg>
+              </a>
+              
+            <form action="#" method="post">
+
+                {% csrf_token %}
+
+                <input type="text" name="pk" hidden value="#">
+
+                <button type="submit" class="text-red-600 hover:translate-0.5">
+                  <svg xmlns="http://www.w3.org/2000/svg" width="2em" height="2em" viewBox="0 0 48 48">
+                  <path d="M0 0h48v48H0z" fill="none" />
+                  <path fill="currentColor" d="M20 10.5v.5h8v-.5a4 4 0 0 0-8 0m-2.5.5v-.5a6.5 6.5 0 1 1 13 0v.5h11.25a1.25 1.25 0 1 1 0 2.5h-2.917l-2 23.856A7.25 7.25 0 0 1 29.608 44H18.392a7.25 7.25 0 0 1-7.224-6.644l-2-23.856H6.25a1.25 1.25 0 1 1 0-2.5zm-3.841 26.147a4.75 4.75 0 0 0 4.733 4.353h11.216a4.75 4.75 0 0 0 4.734-4.353L36.324 13.5H11.676zM21.5 20.25a1.25 1.25 0 1 0-2.5 0v14.5a1.25 1.25 0 1 0 2.5 0zM27.75 19c.69 0 1.25.56 1.25 1.25v14.5a1.25 1.25 0 1 1-2.5 0v-14.5c0-.69.56-1.25 1.25-1.25" />
+                </svg>
+              </button>
+            </form>
+            </td>
+          </tr>
+          {% endfor %}
+      
+        </tbody>
+      </table>
+
+      
+    </main>
 
 {% endblock %}

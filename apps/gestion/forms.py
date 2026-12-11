@@ -10,3 +10,19 @@ class ProductModelForm(forms.ModelForm) :
 
        model = Product
        fields = ['designation','unit_price','stock_quantity','alert','category']
+
+
+class SupplierModelForm(forms.ModelForm) :
+
+    class Meta:
+
+       model = Supplier
+       fields = ['name','phone','email','address']
+
+
+class ClientModelForm(forms.Form):
+
+    class Meta :
+
+        model = Client
+        fields = ["first_name","last_name","phone","email","fidelity"]

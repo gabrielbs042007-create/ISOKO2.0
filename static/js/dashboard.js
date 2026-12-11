@@ -1,8 +1,9 @@
-const ctx = document.getElementById("venteSemaine");
+const ctx = document.getElementById("chiffre-aff")
 
-ctx.style.backgroundColor = "rgba(255, 255, 255, 0.8)";
+ctx.style.backgroundColor = "rgba(255, 255, 255, 0.8)"
+
 new Chart(ctx, {
-  type: "line",
+  type: "bar",
   data: {
     labels: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
     datasets: [{
@@ -14,6 +15,12 @@ new Chart(ctx, {
       }]
   },
     options: {
-        responsive: true
+        responsive: true,
+        maintainAspectRatio: false,
+        scales :{
+          y : {
+            beginAtZero : true
+          }
+        }
     }
 });

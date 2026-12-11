@@ -20,6 +20,23 @@ class User(AbstractUser) :
     
     def __str__(self):
         return f"{self.username} : {self.role}"
+    
+
+class InfoGen(models.Model) :
+
+    DEVICE_CHOICES =[
+        ("FBu",_("Franc Burundais")),
+        ("USD",_("Dollar Americain")),
+        ("EUR",_("Euro")),
+        ("Fc",_("Franc Congolais"))
+    ] 
+
+    logo = models.ImageField(upload_to="logo_app/", null=True, blank=True, verbose_name=_("logo application"))
+    name = models.CharField(max_length=50, verbose_name="nom application")
+    device = models.CharField(max_length=5, choices=DEVICE_CHOICES, verbose_name=_("devise monnaitaire"))
+    tax_ration = models.DecimalField(verbose_name=_("taux taxe"))
+    address = models.CharField(max_length=100, verbose_name=_("adresse maison"))
+    phone = PhoneNumberField(region="BI", verbose_name=_("telephone utilisateur"), blank=True)
 
 
 

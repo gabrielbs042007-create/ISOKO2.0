@@ -10,77 +10,17 @@
 
 {% block content %}
 
-     <main class="contenu">
+    <main class="contenu">
       <div class="barre-outils">
         <div class="filtres">
           <span class="puce-filtre">Tous les fournisseurs</span>
         </div>
-        <button class="bouton bouton-primaire bouton-petit">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          Nouveau fournisseur
-        </button>
+         <a href="{% url 'gestion:supplier_add' %}" id="Nouveau-produit" class="bg-green-700 text-white font-bold flex justify-center items-center p-2.5 rounded-[5px]">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            Ajouter un fournisseur
+          </a>
       </div>
 
-      <div class="grille-3">
-        <div class="carte carte-pad">
-          <div class="flex elements-centres justifie-entre">
-            <div class="vignette-produit" style="background:var(--mango-light);">🚚</div>
-            <span class="etiquette etiquette-ok">Actif</span>
-          </div>
-          <div class="nom-produit marge-16" style="font-size:15px;">Ets Kabura &amp; Fils</div>
-          <div class="sous-texte-produit" style="font-size:12px;">Épicerie générale, riz, huiles</div>
-          <!-- <div class="separateur-pointille"></div> -->
-          <div class="flex justifie-entre" style="font-size:12.5px;"><span class="attenue">Contact</span><span>+257 22 456 789</span></div>
-          <div class="flex justifie-entre marge-8" style="font-size:12.5px;"><span class="attenue">Commandes (12 mois)</span><span class="mono">27</span></div>
-          <div class="flex justifie-entre marge-8" style="font-size:12.5px;"><span class="attenue">Dernière livraison</span><span>14/07/2026</span></div>
-          <button class="bouton bouton-contour bouton-bloc marge-16">Voir l'historique</button>
-        </div>
-
-        <div class="carte carte-pad">
-          <div class="flex elements-centres justifie-entre">
-            <div class="vignette-produit">🚚</div>
-            <span class="etiquette etiquette-ok">Actif</span>
-          </div>
-          <div class="nom-produit marge-16" style="font-size:15px;">Coopérative Buja Fresh</div>
-          <div class="sous-texte-produit" style="font-size:12px;">Fruits, légumes, produits frais</div>
-          <!-- <div class="separateur-pointille"></div> -->
-          <div class="flex justifie-entre" style="font-size:12.5px;"><span class="attenue">Contact</span><span>+257 22 331 902</span></div>
-          <div class="flex justifie-entre marge-8" style="font-size:12.5px;"><span class="attenue">Commandes (12 mois)</span><span class="mono">64</span></div>
-          <div class="flex justifie-entre marge-8" style="font-size:12.5px;"><span class="attenue">Dernière livraison</span><span>12/07/2026</span></div>
-          <button class="bouton bouton-contour bouton-bloc marge-16">Voir l'historique</button>
-        </div>
-
-        <div class="carte carte-pad">
-          <div class="flex elements-centres justifie-entre">
-            <div class="vignette-produit" >🚚</div>
-            <span class="etiquette etiquette-neutre">Inactif</span>
-          </div>
-          <div class="nom-produit marge-16" style="font-size:15px;">Distributions Nyakabiga</div>
-          <div class="sous-texte-produit" style="font-size:12px;">Hygiène, entretien</div>
-          <!-- <div class="separateur-pointille"></div> -->
-          <div class="flex justifie-entre" style="font-size:12.5px;"><span class="attenue">Contact</span><span>+257 22 774 118</span></div>
-          <div class="flex justifie-entre marge-8" style="font-size:12.5px;"><span class="attenue">Commandes (12 mois)</span><span class="mono">8</span></div>
-          <div class="flex justifie-entre marge-8" style="font-size:12.5px;"><span class="attenue">Dernière livraison</span><span>02/05/2026</span></div>
-          <button class="bouton bouton-contour bouton-bloc marge-16">Voir l'historique</button>
-        </div>
-      </div>
-
-      <div class="carte marge-24">
-        <div class="carte-entete">
-          <div><h3>Historique des commandes — Ets Kabura & Fils</h3><p>Réapprovisionnements des 30 derniers jours</p></div>
-          <button class="bouton bouton-fantome bouton-petit">Exporter</button>
-        </div>
-        <div class="tableau-conteneur">
-          <table>
-            <thead><tr><th>Date</th><th>Produit</th><th class="nombre">Quantité</th><th class="nombre">Montant</th><th>Statut</th></tr></thead>
-            <tbody>
-              <tr><td class="mono">14/07/2026</td><td>Riz parfumé 5kg</td><td class="nombre">50</td><td class="nombre">180 000</td><td><span class="etiquette etiquette-ok">Livré</span></td></tr>
-              <tr><td class="mono">30/06/2026</td><td>Huile végétale 1L</td><td class="nombre">80</td><td class="nombre">96 000</td><td><span class="etiquette etiquette-ok">Livré</span></td></tr>
-              <tr><td class="mono">18/06/2026</td><td>Sel fin 1kg</td><td class="nombre">100</td><td class="nombre">45 000</td><td><span class="etiquette etiquette-faible">En transit</span></td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
     </main>
 
 {% endblock %}

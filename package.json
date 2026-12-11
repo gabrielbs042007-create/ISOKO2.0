@@ -11,5 +11,8 @@
     "@tailwindcss/cli": "^4.1.13",
     "chart.js": "^4.6.2",
     "tailwindcss": "^4.1.13"
+  },
+  "devDependencies": {
+    "daisyui": "^5.8.3"
   }
 }

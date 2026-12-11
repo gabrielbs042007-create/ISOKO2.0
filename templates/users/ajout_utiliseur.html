@@ -1,0 +1,156 @@
+{% extends 'base.html' %}
+
+{% block title %}
+    Ajout-utilisateur
+{% endblock %}
+
+{% block titre_page %}
+    Ajout-utilisateur
+{% endblock %}
+
+
+{% block content %}
+
+<div  class="flex items-center flex-col justify-center bg-gray-50 px-4 py-5">
+    <h2 style="margin-bottom: 20px;" class="text-2xl font-bold text-gray-900">Enregistrer un employe</h2>
+
+  <div class="w-full max-w-2xl rounded-2xl bg-white p-6 shadow-lg sm:p-8">
+
+
+    <form method="post" enctype="multipart/form-data" novalidate class="space-y-5">
+      {% csrf_token %}
+
+      {% if form.non_field_errors %}
+        <div class="rounded-lg bg-red-50 px-4 py-3 text-sm text-red-700">
+          {{ form.non_field_errors }}
+        </div>
+      {% endif %}
+
+      <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+
+        <div>
+          <label for="first_name" class="mb-1 block text-sm font-semibold text-gray-700">Prénom</label>
+          <input type="text" id="first_name" name="first_name" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+          {% for e in form.first_name.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="form.last_name" class="mb-1 block text-sm font-semibold text-gray-700">Nom</label>
+          <input type="text" id="last_name" name="last_name" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+          {% for e in form.last_name.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="username" class="mb-1 block text-sm font-semibold text-gray-700">Nom d'utilisateur</label>
+          <input type="text" id="username" name="username" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+          {% for e in form.username.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="email" class="mb-1 block text-sm font-semibold text-gray-700">E-mail</label>
+          <input type="text" id="email" name="email" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+          {% for e in form.email.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="phone" class="mb-1 block text-sm font-semibold text-gray-700">Téléphone</label>
+          <input type="text" id="phone" name="phone" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+          {% for e in form.phone.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="role" class="mb-1 block text-sm font-semibold text-gray-700">Rôle</label>
+          <select id="role" name="role" required
+              class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+                <option value=" {{ form.role }}" ></option>    
+            </select>
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="picture" class="mb-1 block text-sm font-semibold text-gray-700">Photo de profil</label>
+          <div class="flex items-center gap-4">
+            <img id="photo-profil" alt=""
+                 class="hidden h-16 w-16 shrink-0 rounded-full border-2 border-gray-200 object-cover">
+            <div id="placeholder"
+                 class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-gray-100 text-gray-400">
+              <svg class="h-8 w-8" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 12a5 5 0 100-10 5 5 0 000 10zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z"/>
+              </svg>
+            </div>
+            <input type="file" id="picture" name="picture" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-600/30">
+          </div>
+          {% for e in form.picture.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+          {% endfor %}
+        </div>
+
+        <div>
+          <label for="password1" class="mb-1 block text-sm font-semibold text-gray-700">Mot de passe</label>
+          <input type="password" id="password1" name="password1" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outiline-amber-800 focus:ring-2 focus:ring-emerald-600/30">
+          {% for e in form.password1.errors %}
+          <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+        {% endfor %}
+        </div>
+
+        <div>
+          <label for="password2" class="mb-1 block text-sm font-semibold text-gray-700">Confirmer le mot de passe</label>
+          <input type="password" id="password2" name="password2" required
+              class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:outiline-amber-800 focus:ring-2 focus:ring-emerald-600/30">
+          {% for e in form.password2.errors %}
+            <p class="mt-1 text-sm text-red-600">{{ e }}</p>
+          {% endfor %}
+        </div>
+
+      </div>
+      <div class="flex flex-col-reverse gap-3 pt-6 sm:flex-row sm:items-center sm:justify-between">
+            <a href="{% url 'gestion:settings' %}"
+              class="rounded-lg border border-slate-300 px-5 py-2 text-sm font-medium text-slate-700 hover:bg-red-400 focus:outline-none focus:ring-2 focus:ring-slate-400">
+              Annuler
+            </a>
+            <div class="flex flex-col-reverse gap-3 sm:flex-row">
+              <button type="submit"
+              class="rounded-lg bg-emerald-700 px-5 py-2 text-sm font-semibold text-white hover:bg-emerald-800 focus:outline-none focus:ring-2 focus:ring-emerald-700 focus:ring-offset-2">
+              Enregistrer
+            </button>
+          </div>
+        </div>
+    </form>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+
+<script>
+
+  const input = document.getElementById("picture")
+  const preview = document.getElementById("photo-profil")
+  const placeholder = document.getElementById("placeholder")
+  input.addEventListener("change", () => {
+    const file = input.files[0]
+    if (file) {
+      preview.src = URL.createObjectURL(file)
+      preview.classList.remove("hidden")
+      placeholder.classList.add("hidden")
+    }
+  })
+</script>
+
+{% endblock %}

@@ -16,3 +16,23 @@ voirbtn.addEventListener("click", () => {
     }
 
 });
+
+
+const horloge = document.getElementById("horloge");
+
+function heurConf() {
+    const maintenant = new Date();
+
+    const heure = maintenant.toLocaleTimeString('fr-FR', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+    });
+
+    horloge.textContent = heure;
+}
+
+heurConf();
+
+setInterval(heurConf, 1000);

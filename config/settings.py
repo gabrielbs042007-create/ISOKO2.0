@@ -140,4 +140,4 @@ LOGIN_URL = 'account:connexion'
 LOGIN_REDIRECT_URL = 'gestion:dashbaord'
 LOGOUT_REDIRECT_URL = 'account:connexion'
 
-AUTH_USER_MODEL = 'account.User'
+AUTH_USER_MODEL = 'account.User'        
